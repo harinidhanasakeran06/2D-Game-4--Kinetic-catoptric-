@@ -1,5 +1,11 @@
-export const CANVAS_WIDTH = 960;
-export const CANVAS_HEIGHT = 540;
-export const REFLECTOR_ORIGIN = Object.freeze({x:219,y:350});
-export const POWER_MAX = 100;
-export const MIRROR_STEP_DEGREES = 45;
+
+export const WIDTH = 960;
+export const HEIGHT = 540;
+
+export const REFLECTOR = Object.freeze({
+  x: 220,
+  y: 350
+});
+
+export const RECEIVER_POWER_GOAL = 100;
+export const MIRROR_ROTATION_STEP = 45;
