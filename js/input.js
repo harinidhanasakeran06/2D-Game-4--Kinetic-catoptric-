@@ -1,15 +1,53 @@
-export function createInput(canvas,game){
-  const keys=new Set();
-  window.addEventListener("keydown",e=>{
-    if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
-    keys.add(e.key.toLowerCase());
-    if(e.key===" "&&!e.repeat)game.toggleMirror();
-    if(e.key.toLowerCase()==="r")game.restart();
-    if(e.key.toLowerCase()==="p"&&!e.repeat)game.togglePause();
+
+export function bindInput(canvas, game) {
+  const keys = game.keys;
+
+  window.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+
+    if (
+      ["arrowleft", "arrowright", "arrowup",
+       "arrowdown", " "].includes(key)
+    ) {
+      event.preventDefault();
+    }
+
+    keys.add(key);
+
+    if (key === " " && !event.repeat) {
+      game.toggleMirror();
+    }
+
+    if (key === "p" && !event.repeat) {
+      game.togglePause();
+    }
+
+    if (key === "r") {
+      game.restart();
+    }
   });
-  window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
-  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);game.pointerStart(e,canvas)});
-  canvas.addEventListener("pointermove",e=>{if(e.buttons)game.pointerMove(e,canvas)});
-  canvas.addEventListener("pointerup",()=>game.pointerEnd());
-  return {keys};
+
+  window.addEventListener("keyup", event => {
+    keys.delete(event.key.toLowerCase());
+  });
+
+  canvas.addEventListener("pointerdown", event => {
+    game.dragging = true;
+    canvas.setPointerCapture(event.pointerId);
+    game.aim(event);
+  });
+
+  canvas.addEventListener("pointermove", event => {
+    if (game.dragging) {
+      game.aim(event);
+    }
+  });
+
+  canvas.addEventListener("pointerup", () => {
+    game.dragging = false;
+  });
+
+  canvas.addEventListener("pointercancel", () => {
+    game.dragging = false;
+  });
 }
