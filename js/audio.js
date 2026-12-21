@@ -1,6 +1,7 @@
-// Audio hook kept separate so sound effects can be added without changing game logic.
-export class AudioController {
-  constructor(){this.enabled=false;}
-  toggle(){this.enabled=!this.enabled;return this.enabled;}
-  play(_soundName){if(!this.enabled)return;/* Add licensed audio playback here. */}
-}
+
+# Audio Assets
+
+This folder is reserved for optional sound effects
+and background horror music.
+
+The current game does not require audio files.
