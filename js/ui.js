@@ -1,1 +1,19 @@
-export function getUI(){return {overlay:document.getElementById("overlay"),overlayTitle:document.getElementById("overlayTitle"),overlayText:document.getElementById("overlayText"),startButton:document.getElementById("startButton"),pauseButton:document.getElementById("pauseButton"),soundButton:document.getElementById("soundButton"),status:document.getElementById("statusText"),powerLabel:document.getElementById("powerLabel"),powerBar:document.getElementById("powerBar"),timeLabel:document.getElementById("timeLabel"),gustLabel:document.getElementById("gustLabel"),levelLabel:document.getElementById("levelLabel")}}
+
+export function getUI() {
+  const id = name => document.getElementById(name);
+
+  return {
+    overlay: id("overlay"),
+    overlayTitle: id("overlayTitle"),
+    overlayText: id("overlayText"),
+    startButton: id("startButton"),
+    pauseButton: id("pauseButton"),
+    restartButton: id("restartButton"),
+    statusText: id("statusText"),
+    levelLabel: id("levelLabel"),
+    powerLabel: id("powerLabel"),
+    powerBar: id("powerBar"),
+    gustLabel: id("gustLabel"),
+    timeLabel: id("timeLabel")
+  };
+}
