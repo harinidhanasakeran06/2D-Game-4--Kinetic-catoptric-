@@ -1,11 +1,13 @@
-# Controls
 
-| Input | Action |
+# Game Controls
+
+| Key | Action |
 |---|---|
-| Left / Right Arrow | Tilt reflector |
-| W / Up Arrow | Build crank momentum |
-| S / Down Arrow | Reduce momentum |
-| Space | Rotate mirror panels by 45 degrees |
-| P | Pause / resume |
+| Left Arrow | Tilt left |
+| Right Arrow | Tilt right |
+| W | Increase momentum |
+| S | Decrease momentum |
+| Space | Rotate mirror 45 degrees |
+| Mouse Drag | Tilt reflector |
+| P | Pause |
 | R | Restart |
-| Mouse drag | Aim reflector |
