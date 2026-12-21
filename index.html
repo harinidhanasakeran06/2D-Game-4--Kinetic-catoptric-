@@ -1,43 +1,126 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kinetic Catoptric - a two-level reflector alignment horror puzzle game.">
-  <title>KINETIC CATOPTRIC</title>
+  <title>G0746: Kinetic Catoptric</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="game-shell">
-    <header class="topbar">
-      <div><p class="eyebrow">A WIND-POWERED NIGHTMARE</p><h1>KINETIC <span>CATOPTRIC</span></h1></div>
-      <div class="top-actions"><button id="soundButton" class="small-button" type="button">Sound: Off</button><button id="pauseButton" class="small-button" type="button">Pause</button></div>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">G0746 // WIND-POWERED HORROR PUZZLE</p>
+        <h1>KINETIC <span>CATOPTRIC</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="pauseButton" class="ghost">Pause</button>
+        <button id="restartButton" class="ghost">Restart</button>
+      </div>
     </header>
-    <section class="hud" aria-label="Game status">
-      <div><span>LEVEL</span><strong id="levelLabel">01 / 02</strong></div>
-      <div><span>RECEIVER POWER</span><strong id="powerLabel">0%</strong></div>
-      <div class="power-track"><div id="powerBar"></div></div>
-      <div><span>GUST LULL</span><strong id="gustLabel">CALM</strong></div>
-      <div><span>TIME</span><strong id="timeLabel">90</strong></div>
+
+    <section class="hud">
+      <div class="stat"><small>LEVEL</small><strong id="levelLabel">01 / 02</strong></div>
+      <div class="stat"><small>RECEIVER</small><strong id="powerLabel">0%</strong></div>
+      <div class="meter"><div id="powerBar"></div></div>
+      <div class="stat"><small>WIND</small><strong id="gustLabel">CALM</strong></div>
+      <div class="stat"><small>TIME</small><strong id="timeLabel">90</strong></div>
     </section>
-    <div class="canvas-wrap">
-      <canvas id="gameCanvas" width="960" height="540" aria-label="Kinetic Catoptric game canvas"></canvas>
+
+    <section class="stage">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
       <div id="overlay" class="overlay">
-        <div class="panel">
-          <p class="eyebrow">THE REFLECTOR ROOM</p>
+        <div class="dialog">
+          <p class="eyebrow">THE REFLECTOR CHAMBER</p>
           <h2 id="overlayTitle">ALIGN THE LIGHT</h2>
-          <p id="overlayText">Tilt the parabolic reflector until the sunbeam reaches the receiver. Keep the mechanism moving before the wind dies.</p>
-          <div class="overlay-controls"><span>← / → Tilt reflector</span><span>SPACE Toggle mirror +45°</span><span>W / S Crank momentum</span></div>
-          <button id="startButton" class="primary-button" type="button">Start Level 1</button>
+          <p id="overlayText">
+            Tilt the reflector to guide the beam into the solar receiver.
+            Keep the crank moving before the wind dies.
+          </p>
+          <div class="instructions">
+            <span>← / → TILT</span>
+            <span>W / S CRANK</span>
+            <span>SPACE ROTATE 45°</span>
+            <span>MOUSE DRAG TILT</span>
+          </div>
+          <button id="startButton" class="primary">Start Level 1</button>
         </div>
       </div>
-    </div>
-    <footer class="bottom-bar">
+    </section>
+
+    <footer>
       <p id="statusText">The room is waiting. The mirrors are listening.</p>
-      <div class="key-hint">ARROWS <b>TILT</b> · SPACE <b>ROTATE</b> · W/S <b>CRANK</b> · R <b>RESTART</b></div>
+      <span>ARROWS: TILT · W/S: CRANK · SPACE: ROTATE · P: PAUSE · R: RESTART</span>
     </footer>
   </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kinetic Catoptric - a two-level reflector alignment horror puzzle game.">
+  <title>G0746: Kinetic Catoptric</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">G0746 // WIND-POWERED HORROR PUZZLE</p>
+        <h1>KINETIC <span>CATOPTRIC</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="pauseButton" class="ghost">Pause</button>
+        <button id="restartButton" class="ghost">Restart</button>
+      </div>
+    </header>
+
+    <section class="hud">
+      <div class="stat"><small>LEVEL</small><strong id="levelLabel">01 / 02</strong></div>
+      <div class="stat"><small>RECEIVER</small><strong id="powerLabel">0%</strong></div>
+      <div class="meter"><div id="powerBar"></div></div>
+      <div class="stat"><small>WIND</small><strong id="gustLabel">CALM</strong></div>
+      <div class="stat"><small>TIME</small><strong id="timeLabel">90</strong></div>
+    </section>
+
+    <section class="stage">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="dialog">
+          <p class="eyebrow">THE REFLECTOR CHAMBER</p>
+          <h2 id="overlayTitle">ALIGN THE LIGHT</h2>
+          <p id="overlayText">
+            Tilt the reflector to guide the beam into the solar receiver.
+            Keep the crank moving before the wind dies.
+          </p>
+          <div class="instructions">
+            <span>← / → TILT</span>
+            <span>W / S CRANK</span>
+            <span>SPACE ROTATE 45°</span>
+            <span>MOUSE DRAG TILT</span>
+          </div>
+          <button id="startButton" class="primary">Start Level 1</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p id="statusText">The room is waiting. The mirrors are listening.</p>
+      <span>ARROWS: TILT · W/S: CRANK · SPACE: ROTATE · P: PAUSE · R: RESTART</span>
+    </footer>
+  </main>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
